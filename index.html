@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>I'm Sorry 💕</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffe4ef 0%, #fff0f5 50%, #fce4f3 100%);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #petals {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .petal {
+      position: absolute;
+      font-size: 18px;
+      animation: fall linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      0%   { top: -40px; opacity: 1; }
+      100% { top: 110%;  opacity: 0; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.1); }
+    }
+
+    @keyframes floatHeart {
+      0%   { transform: translateY(0)    scale(1);    opacity: 0.8; }
+      50%  { transform: translateY(-18px) scale(1.15); opacity: 1;   }
+      100% { transform: translateY(0)    scale(1);    opacity: 0.8; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0);    }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.92);
+      border-radius: 24px;
+      padding: 2.5rem 2rem 2rem;
+      max-width: 460px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 8px 40px rgba(212,83,126,0.13);
+      animation: fadeIn 0.7s ease both;
+    }
+
+    .big-heart {
+      font-size: 72px;
+      display: inline-block;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    .float-hearts {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 10px 0 14px;
+    }
+
+    .fh { font-size: 22px; animation: floatHeart ease-in-out infinite; }
+    .fh:nth-child(1) { animation-duration: 2.0s; animation-delay: 0.0s; }
+    .fh:nth-child(2) { animation-duration: 2.4s; animation-delay: 0.4s; }
+    .fh:nth-child(3) { animation-duration: 1.8s; animation-delay: 0.2s; }
+    .fh:nth-child(4) { animation-duration: 2.2s; animation-delay: 0.6s; }
+    .fh:nth-child(5) { animation-duration: 2.6s; animation-delay: 0.1s; }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 600;
+      color: #b5335f;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #c26b8a;
+      margin-bottom: 1.25rem;
+    }
+
+    .message-box {
+      background: #fff0f5;
+      border-left: 4px solid #D4537E;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      font-size: 15px;
+      color: #5a2235;
+      line-height: 1.75;
+      text-align: left;
+      margin-bottom: 1.5rem;
+    }
+
+    .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    .btn-yes {
+      background: #D4537E;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0.65rem 2rem;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .btn-yes:hover { background: #993556; transform: scale(1.05); }
+
+    .btn-no {
+      background: transparent;
+      color: #c26b8a;
+      border: 1.5px solid #f0b8cc;
+      border-radius: 12px;
+      padding: 0.65rem 2rem;
+      font-size: 16px;
+      cursor: pointer;
+      transition: font-size 0.2s, padding 0.2s;
+      position: relative;
+    }
+
+    .tease {
+      font-size: 13px;
+      color: #c26b8a;
+      margin-top: 0.75rem;
+      min-height: 20px;
+      font-style: italic;
+    }
+
+    .happy-msg {
+      display: none;
+      animation: fadeIn 0.6s ease both;
+      font-size: 16px;
+      color: #5a2235;
+      line-height: 1.75;
+      margin-top: 0.5rem;
+    }
+
+    .happy-msg .big-emoji { font-size: 52px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+
+<div id="petals"></div>
+
+<div class="card">
+  <div class="big-heart" id="mainEmoji">🌸</div>
+
+  <div class="float-hearts">
+    <span class="fh">💗</span>
+    <span class="fh">💕</span>
+    <span class="fh">💖</span>
+    <span class="fh">💓</span>
+    <span class="fh">💝</span>
+  </div>
+
+  <h1 id="title">I'm so sorry 🥺</h1>
+  <p class="subtitle" id="subtitle">From the bottom of my heart...</p>
+
+  <div class="message-box" id="sorry-msg">
+    I know I hurt you, and I hate that I did. You mean everything to me,
+    and the last thing I ever want is to cause you pain. I'm truly, deeply
+    sorry. My heart aches knowing that I let you down, and I would do
+    anything to make it right. Please give me the chance to show you how
+    much you matter to me — because you really, really do. 💕
+  </div>
+
+  <div class="buttons" id="btn-area">
+    <button class="btn-yes" onclick="sayYes()">I forgive you 💖</button>
+    <button class="btn-no" id="noBtn" onclick="runAway()">Not yet 🙈</button>
+  </div>
+
+  <div class="happy-msg" id="happy-msg">
+    <div class="big-emoji">🥰</div>
+    <strong>Thank you so much!!</strong><br><br>
+    You just made my whole world brighter. I promise I'll always cherish
+    you and never take you for granted. I love you more than words can say. 💗
+  </div>
+
+  <p class="tease" id="tease"></p>
+</div>
+
+<script>
+  let noCount = 0;
+  const teaseLines = [
+    "Are you sure? 🥺",
+    "My heart is breaking a little...",
+    "The button is getting smaller on purpose 😅",
+    "Please? I'll be on my best behaviour...",
+    "You're so strong, I admire it 😭",
+    "Ok... I'll just sit here and be sad 💔",
+    "Last chance! (maybe) 🌸",
+    "I love you so much it hurts...",
+    "Ok fine, I deserve that... 😔",
+    "Still here. Still sorry. Still love you. 💕"
+  ];
+
+  function runAway() {
+    noCount++;
+    const btn = document.getElementById('noBtn');
+    const tease = document.getElementById('tease');
+    const curSize = parseFloat(btn.style.fontSize) || 16;
+    const newSize = Math.max(curSize - 1.5, 8);
+    btn.style.fontSize = newSize + 'px';
+    const curPad = Math.max(2 - noCount * 0.15, 0.4);
+    btn.style.padding = '0.5rem ' + curPad + 'rem';
+    tease.textContent = teaseLines[Math.min(noCount - 1, teaseLines.length - 1)];
+  }
+
+  function sayYes() {
+    document.getElementById('btn-area').style.display = 'none';
+    document.getElementById('sorry-msg').style.display = 'none';
+    document.getElementById('tease').style.display = 'none';
+    document.getElementById('subtitle').style.display = 'none';
+    document.getElementById('title').textContent = 'You forgave me! 💖';
+    document.getElementById('mainEmoji').textContent = '🥰';
+    document.getElementById('happy-msg').style.display = 'block';
+    launchPetals(35);
+  }
+
+  function launchPetals(n) {
+    const container = document.getElementById('petals');
+    container.innerHTML = '';
+    const emojis = ['🌸','💗','🌺','💕','✨','🌷','💝','🌼'];
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.animationDuration = (3 + Math.random() * 4) + 's';
+      p.style.animationDelay = (Math.random() * 3) + 's';
+      p.style.fontSize = (14 + Math.random() * 16) + 'px';
+      container.appendChild(p);
+    }
+  }
+
+  launchPetals(14);
+</script>
+</body>
+</html>
